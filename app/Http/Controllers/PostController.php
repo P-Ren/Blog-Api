@@ -12,7 +12,7 @@ class PostController extends Controller
     public function index()
     {
         $post = Post::all();
-        response()->json([
+       return response()->json([
             'message' => 'success',
             'data' => $post
         ]);
@@ -22,7 +22,8 @@ class PostController extends Controller
         //Created
         $request->validate([
             'title' => "required",
-            'imageUrl' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048'
+            'imageUrl' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'user_id' => "required|exists:users,id",
         ]);
 
         $data = $request->all();
@@ -31,6 +32,7 @@ class PostController extends Controller
             $data['imageUrl'] = $path;
         }
         $posts = Post::create($data);
+        $posts->load('user');
 
         return response()->json([
             'message' => 'success',
