@@ -36,3 +36,5 @@ Route::post('posts',[PostController::class,'store']);
 Route::post('posts/{id}',[PostController::class,'update']);
 Route::delete('posts/{id}',[PostController::class,'destroy']);
 
+//1|m0AdC86sREEgBrBRotDGkG6xLSlD8bXi1cqTvnEfda8134b2
+//1|m0AdC86sREEgBrBRotDGkG6xLSlD8bXi1cqTvnEfda8134b2
