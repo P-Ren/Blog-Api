@@ -9,9 +9,14 @@ use Illuminate\Support\Facades\Storage;
 class PostController extends Controller
 {
     //Crud Operation [Read,Write,Delete]
-    public function index()
+    public function index(Request $request)
     {
-        $post = Post::all();
+        $userId = $request->query('user_id');
+        $query = Post::query();
+        if ($userId) {
+        $query->where('user_id', $userId);
+    };
+    $post = $query->with('user')->orderBy('created_at', 'desc')->get();
        return response()->json([
             'message' => 'success',
             'data' => $post
